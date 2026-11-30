@@ -10,6 +10,8 @@
   },
   "privacyPolicyUrl": "https://viewsmax.com/privacy",
   "homepage": "https://viewsmax.com/ai",
+  "repository": "https://github.com/sean-no-code/viewsmax-plugin",
+  "license": "MIT",
   "keywords": [
     "cross-posting",
     "social media scheduling",
