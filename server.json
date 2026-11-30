@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sean-no-code/viewsmax",
+  "title": "ViewsMax",
+  "description": "Draft, schedule, and publish social posts, track offer revenue, and research outlier videos.",
+  "version": "0.2.1",
+  "websiteUrl": "https://viewsmax.com/mcp",
+  "repository": {
+    "url": "https://github.com/sean-no-code/viewsmax-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://viewsmax.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.viewsmax.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional API key as Bearer vmx_... from Settings → AI Assistant Access. Not required when the client uses OAuth.",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "Bearer vmx_..."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "viewsmax",
+  "version": "0.2.1",
+  "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, plan the week, and track offer clicks and revenue, through the ViewsMax MCP server.",
+  "author": {
+    "name": "ViewsMax",
+    "email": "admin@iclicksee.com"
+  },
+  "homepage": "https://viewsmax.com/ai",
+  "repository": "https://github.com/sean-no-code/viewsmax-plugin",
+  "license": "MIT",
+  "keywords": [
+    "cross-posting",
+    "social media scheduling",
+    "publish everywhere",
+    "content calendar",
+    "outliers",
+    "viral videos",
+    "youtube",
+    "tiktok",
+    "instagram",
+    "x",
+    "linkedin",
+    "threads",
+    "bluesky",
+    "link tracking"
+  ],
+  "logo": "assets/logo-plate.png"
+}
