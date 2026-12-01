@@ -1,12 +1,6 @@
 ---
 name: start
 description: First-run guide for ViewsMax in Claude. Checks which social accounts are connected, gets the user a result right away (a first post across their accounts, or outlier research for their niche plus the link to connect accounts), and sets up the next step. Use when the user has just installed or connected ViewsMax, asks what ViewsMax can do, asks how to get started, or wants to make their first post.
-allowed-tools:
-  - mcp__plugin_viewsmax_viewsmax__list_connected_accounts
-  - mcp__plugin_viewsmax_viewsmax__list_brands
-  - mcp__plugin_viewsmax_viewsmax__get_connect_url
-  - mcp__plugin_viewsmax_viewsmax__list_outliers
-  - mcp__plugin_viewsmax_viewsmax__get_post
 ---
 
 # Start with ViewsMax

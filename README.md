@@ -82,19 +82,25 @@ Outlier research covers YouTube by topic search; TikTok and Instagram videos are
 ## What it sends and where
 
 - The plugin talks only to the ViewsMax server above, over HTTPS. It runs no local scripts, hooks, or commands.
-- `plugin.json` and `mcp.json` at the repo root are the agent-plugins.org manifests read by ChatGPT and other AI agents; Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. The plugin declares no hooks, agents or local MCP commands, so Claude runs nothing on your computer. The shell scripts under `scripts/` and `.githooks/` are developer checks for this repository (manifest validation and the eval suite) and are never run by Claude or at install.
+- `plugin.json` and `mcp.json` at the repo root are the agent-plugins.org manifests read by ChatGPT and other AI agents; Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. The plugin declares no hooks, agents or local MCP commands, so Claude runs nothing on your computer. The repository contains no scripts or executables.
 - Each tool call acts on your own ViewsMax account. Claude asks before publishing, and asks you to choose privacy settings where a platform needs them.
 - Posts you publish go from ViewsMax to the social accounts you connected.
 - Every tool call is recorded in your ViewsMax activity log (**Settings, AI Assistant Access**).
 
 ## Development
 
-Two checks run before changes go live, both from the repo:
+Two checks run in GitHub Actions (`.github/workflows/check.yml`) on every push and pull request:
 
-- **Before every commit** (`.githooks/pre-commit`): `scripts/check.sh` validates the manifests, version agreement, skill frontmatter against the claude.ai allow-list, description lengths, and runs `claude plugin validate .`. No model calls.
-- **Before every push** (`.githooks/pre-push`): `claude plugin eval . --tag smoke` runs the cases under `evals/` against a mocked ViewsMax server in `evals/mocks/viewsmax/`, so nothing is posted and no sign-in is needed. The `create_post` mock rejects any call without `platforms`, and graders check which tools each skill called and what it said. Each case is one model run on your account.
+- **Structure:** validates the manifests and that their versions agree, checks the icon path and skill frontmatter against the claude.ai allow-list and description limits, and runs `claude plugin validate .`. It also enforces the Claude plugin directory policy for unverified organizations: skill `allowed-tools` may list only Read, Grep, Glob and LS, and the repository may contain only Markdown, text, JSON, YAML and image files. No model calls.
+- **Evals (push only):** `claude plugin eval . --tag smoke` runs the cases under `evals/` against a mocked ViewsMax server in `evals/mocks/viewsmax/`, so nothing is posted and no sign-in is needed. The `create_post` mock rejects any call without `platforms`, and graders check which tools each skill called and what it said. The job needs an `ANTHROPIC_API_KEY` repository secret.
 
-Install the hooks once with `scripts/setup-hooks.sh`. Skip a hook once with `SKIP_CHECKS=1` or `SKIP_EVALS=1`. The same checks run in GitHub Actions (`.github/workflows/check.yml`); the eval job needs an `ANTHROPIC_API_KEY` repository secret. Before a release, run the full comparison with `claude plugin eval .` (three runs per case, with and without the plugin) and open the HTML report under `evals/results/`.
+The checks live inline in the workflow because the directory refuses `.sh` and extensionless files from unverified organizations. Locally, run `claude plugin validate .` before committing, and the smoke evals with:
+
+```
+claude plugin eval . --tag smoke --ablation none --runs 1 --trust-plugin --no-publish
+```
+
+Before a release, run the full comparison with `claude plugin eval .` (three runs per case, with and without the plugin) and open the HTML report under `evals/results/`.
 
 ## Privacy and support
 

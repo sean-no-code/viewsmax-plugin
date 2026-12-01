@@ -10,8 +10,82 @@ jobs:
           node-version: 20
       - name: Install Claude Code (pinned)
         run: npm install -g @anthropic-ai/claude-code@2.1.289
-      - name: Structural checks
-        run: scripts/check.sh
+      - name: Structural and directory-policy checks
+        # Inline on purpose: the Claude plugin directory refuses .sh and extensionless
+        # files from unverified organizations, so this repo ships no scripts.
+        shell: python3 {0}
+        run: |
+          import json, pathlib, re, subprocess, sys
+          fail = []
+          ok = lambda m: print("ok   " + m)
+
+          # JSON manifests parse and end with a newline
+          manifests = [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
+                       ".cursor-plugin/plugin.json", "plugin.json", ".mcp.json", "mcp.json",
+                       "gemini-extension.json", "server.json"]
+          data = {}
+          for f in manifests:
+              s = pathlib.Path(f).read_text()
+              try:
+                  data[f] = json.loads(s); ok(f)
+              except ValueError as e:
+                  fail.append(f"{f} is not valid JSON: {e}")
+              if not s.endswith("\n"):
+                  fail.append(f"{f} has no trailing newline")
+
+          # every manifest carries the same version
+          versions = {
+              ".claude-plugin/plugin.json": data[".claude-plugin/plugin.json"].get("version"),
+              "marketplace.json": data[".claude-plugin/marketplace.json"]["plugins"][0].get("version"),
+              ".cursor-plugin/plugin.json": data[".cursor-plugin/plugin.json"].get("version"),
+              "plugin.json": data["plugin.json"].get("version"),
+              "gemini-extension.json": data["gemini-extension.json"].get("version"),
+              "server.json": data["server.json"].get("version"),
+          }
+          if len(set(versions.values())) == 1: ok("versions agree: " + versions["plugin.json"])
+          else: fail.append(f"versions differ: {versions}")
+
+          # icon where the Claude plugin directory expects it
+          icon = data[".claude-plugin/plugin.json"].get("icon")
+          if icon == "./.claude-plugin/icon.png" and pathlib.Path(".claude-plugin/icon.png").is_file(): ok("icon")
+          else: fail.append(f"icon should be ./.claude-plugin/icon.png and exist (got {icon!r})")
+
+          # skill frontmatter: claude.ai allow-list, name matches folder, limits,
+          # and allowed-tools limited to Read/Grep/Glob/LS (directory policy)
+          allowed_keys = {"name", "description", "allowed-tools", "license", "compatibility", "metadata"}
+          safe_tools = {"Read", "Grep", "Glob", "LS"}
+          for p in sorted(pathlib.Path("skills").glob("*/SKILL.md")):
+              s = p.read_text()
+              m = re.match(r"^---\n(.*?)\n---\n", s, re.S)
+              if not m:
+                  fail.append(f"{p}: no frontmatter"); continue
+              fm = m.group(1)
+              keys = [l.split(":", 1)[0] for l in fm.splitlines() if l and l[0] not in " -\t"]
+              if set(keys) - allowed_keys: fail.append(f"{p}: fields not accepted by claude.ai: {sorted(set(keys) - allowed_keys)}")
+              name = re.search(r"^name:\s*(.+)$", fm, re.M)
+              if name and name.group(1).strip() != p.parent.name: fail.append(f"{p}: name differs from folder")
+              d = re.search(r"^description:\s*(.*)$", fm, re.M)
+              if not d: fail.append(f"{p}: missing description")
+              elif len(d.group(1)) > 1536: fail.append(f"{p}: description over 1536 chars")
+              if len(s.splitlines()) > 500: fail.append(f"{p}: over 500 lines")
+              tools = re.findall(r"^  - (\S+)", fm.split("allowed-tools:", 1)[1], re.M) if "allowed-tools:" in fm else []
+              if set(tools) - safe_tools: fail.append(f"{p}: allowed-tools beyond Read/Grep/Glob/LS: {sorted(set(tools) - safe_tools)}")
+              ok(str(p))
+
+          # only file types the plugin directory accepts from unverified organizations
+          accepted = re.compile(r"\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$", re.I)
+          repo_files = {"LICENSE", "README", "NOTICE", "CHANGELOG", "CODEOWNERS", ".gitignore",
+                        ".gitattributes", ".editorconfig", ".gitkeep"}
+          tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True).stdout.split()
+          refused = [f for f in tracked if not accepted.search(f) and pathlib.Path(f).name not in repo_files]
+          if refused: fail.append(f"file types the directory refuses: {refused}")
+          else: ok(f"{len(tracked)} tracked files, all accepted types")
+          if any(f.startswith("bin/") for f in tracked): fail.append("top-level bin/ present")
+
+          for f in fail: print("FAIL: " + f)
+          sys.exit(1 if fail else 0)
+      - name: claude plugin validate
+        run: claude plugin validate .
   evals:
     # Behaviour checks against the mocked ViewsMax server. Needs ANTHROPIC_API_KEY
     # in repository secrets; the job is skipped without it.

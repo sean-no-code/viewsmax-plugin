@@ -1,15 +1,6 @@
 ---
 name: research-outliers
 description: Find viral, breakout, over-performing videos ("outliers") on YouTube, TikTok and Instagram, videos that got many times their channel's average views, for a topic, a creator's @handle or profile URL, or a single video URL. Explain why a video took off with an AI breakdown, draft the user's own version for their accounts, and save the best to their ViewsMax library. Use when the user asks for video or post ideas, what's working or blowing up in a niche, viral or breakout videos, hidden gems from small channels, a competitor's best videos, hooks worth copying, or why a specific video took off. Needs only a ViewsMax login; no social accounts have to be connected, so never call list_connected_accounts for research.
-allowed-tools:
-  - mcp__plugin_viewsmax_viewsmax__list_outliers
-  - mcp__plugin_viewsmax_viewsmax__search_outliers
-  - mcp__plugin_viewsmax_viewsmax__fetch_outlier
-  - mcp__plugin_viewsmax_viewsmax__get_outlier
-  - mcp__plugin_viewsmax_viewsmax__get_outlier_breakdown
-  - mcp__plugin_viewsmax_viewsmax__generate_outlier_breakdown
-  - mcp__plugin_viewsmax_viewsmax__get_outlier_channel_ingest
-  - mcp__plugin_viewsmax_viewsmax__list_saved_outliers
 ---
 
 # Research outlier videos with ViewsMax
