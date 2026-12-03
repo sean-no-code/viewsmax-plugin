@@ -25,8 +25,9 @@ Collect:
     conversion happened.
   - `conversion_value`: the value in the user's currency, if they know it.
 
-Call `create_offer`. If it fails because of the user's plan offer limit, tell
-the user and stop. Don't suggest upgrading or mention prices.
+Call `create_offer`. If the result has `status: limit_reached`, the user's
+plan offer limit is used up: tell the user and stop. Don't suggest upgrading
+or mention prices.
 
 ## 3. Create a link per placement
 
@@ -50,10 +51,17 @@ If the user also wants to post about the offer now, use the publish-post skill.
 Tracked links can go in captions, or pass `shorten_links: true` to
 `create_post` to shorten any URL in the caption.
 
+## If offers aren't in the user's plan
+
+Offers and tracked links aren't part of every ViewsMax plan. If any tool here
+returns `status: not_on_plan`, tell the user that offers aren't included in
+their current plan and stop. Don't suggest upgrading or mention prices.
+
 ## Changes
 
 - `update_offer` changes the name, landing page, or goals. Passing `goals`
   replaces the whole goal list, so include the existing goals the user wants to
-  keep.
+  keep. It doesn't add or remove links: use `create_tracking_link` to add one.
+- `get_offer` shows an offer's existing links with their tracked URLs.
 - `delete_offer` stops tracking and removes the offer. Confirm first, because
   its links stop being tracked.

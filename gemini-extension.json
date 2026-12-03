@@ -1,6 +1,6 @@
 {
   "name": "viewsmax",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Post once and publish everywhere: draft, schedule and publish social posts, research outlier videos, and track offer revenue through the ViewsMax MCP server.",
   "mcpServers": {
     "viewsmax": {
