@@ -3,8 +3,8 @@
   "name": "viewsmax",
   "displayName": "ViewsMax",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.2.3",
-  "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, plan the week, and track offer clicks and revenue, through the ViewsMax MCP server.",
+  "version": "0.2.4",
+  "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, plan the week, and track offer clicks and revenue, through the ViewsMax MCP server. The server's tools can publish and schedule posts to your connected accounts, send follow-up comments, edit and delete posts and offers, upload media, create Pinterest boards, and disconnect a connected account; none can make payments.",
   "author": {
     "name": "ViewsMax",
     "email": "admin@iclicksee.com",

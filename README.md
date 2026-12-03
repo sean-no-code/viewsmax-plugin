@@ -60,6 +60,19 @@ Nothing changes. The plugin uses the same server, so in claude.ai, Desktop and C
 
 Outlier research covers YouTube by topic search; TikTok and Instagram videos are added individually by URL or creator handle. A topic that has never been searched takes 1 to 2 minutes the first time.
 
+## What the server's tools can do
+
+The ViewsMax server's tools act on your ViewsMax account and on the social accounts you connected to it. In plain words, they can send, publish, delete and change access:
+
+- **Publish and send:** `create_post` and `update_post` can publish a post immediately, or schedule it to publish later, on your connected YouTube, TikTok, X, LinkedIn, Threads, Instagram, Facebook, Bluesky, Pinterest and Telegram accounts. They can also send follow-up comments and replies under a published post. Published posts are public and can't be edited afterwards.
+- **Delete:** `delete_post` deletes a post from ViewsMax, whether draft, scheduled or published; it does not remove content already live on a platform. `delete_offer` deletes an offer and stops its links being tracked. `remove_saved_outlier` deletes a saved video from your library.
+- **Change access:** `disconnect_account` disconnects a social account from ViewsMax, and scheduled posts to that account then fail. Connecting an account is never done by a tool: `get_connect_url` only returns a link, and you approve access yourself in the browser.
+- **Create and change your data:** `create_offer`, `update_offer` and `create_tracking_link` create and edit offers and tracked links. `create_pinterest_board` creates a public board on your Pinterest account. `upload_media` copies an image or video from a public URL to ViewsMax storage. `save_outlier` saves a video to your library. `search_outliers`, `fetch_outlier` and `generate_outlier_breakdown` start background research jobs, and pulling in a creator's videos adds that creator to your competitor list.
+- **Pay:** nothing. No tool makes a payment, charges a card, or changes your plan or billing.
+- **Read only:** every other tool only reads your accounts, posts, offers, statistics and outlier research.
+
+The skills tell Claude to show you the post and wait for a yes before publishing or scheduling, and to confirm before deleting anything. Your Claude permission settings decide whether each tool call also needs your approval.
+
 ## Example prompts
 
 - "Start with ViewsMax"
@@ -83,7 +96,7 @@ Outlier research covers YouTube by topic search; TikTok and Instagram videos are
 
 - The plugin talks only to the ViewsMax server above, over HTTPS. It runs no local scripts, hooks, or commands.
 - `plugin.json` and `mcp.json` at the repo root are the agent-plugins.org manifests read by ChatGPT and other AI agents; Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. The plugin declares no hooks, agents or local MCP commands, so Claude runs nothing on your computer. The repository contains no scripts or executables.
-- Each tool call acts on your own ViewsMax account. Claude asks before publishing, and asks you to choose privacy settings where a platform needs them.
+- Each tool call acts on your own ViewsMax account. Claude asks before publishing, and asks you to choose privacy settings where a platform needs them. See **What the server's tools can do** above for the tools that publish, delete or change access.
 - Posts you publish go from ViewsMax to the social accounts you connected.
 - Every tool call is recorded in your ViewsMax activity log (**Settings, AI Assistant Access**).
 
