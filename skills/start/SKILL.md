@@ -51,7 +51,7 @@ scheduling, unless the user has explicitly told you not to ask in future.
 ## Sign-in steps
 
 - Claude Code: run `/mcp`, choose viewsmax, select Authenticate, sign in with your
-  ViewsMax account (free to start, no card), then run `/viewsmax:start` again.
+  ViewsMax account (free to start), then run `/viewsmax:start` again.
 - Claude Desktop and Cowork: open Settings, then Connectors, connect ViewsMax, then run
   `/viewsmax:start` again.
 - claude.ai: Customize, Connectors, ViewsMax, Connect.
