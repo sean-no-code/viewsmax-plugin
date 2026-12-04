@@ -131,7 +131,7 @@ then retry once when they say so:
 - claude.ai, Claude Desktop, Cowork: open Settings, then Connectors (or the plugin's
   Connectors tab), choose ViewsMax, select Connect and approve access. Then say *try
   again*.
-- No ViewsMax account yet: viewsmax.com. Free to start, no card, and no social accounts
+- No ViewsMax account yet: viewsmax.com. Free to start, and no social accounts
   are needed for research.
 
 If two ViewsMax servers are present (the plugin's and a claude.ai connector) and one

@@ -4,7 +4,7 @@ Post once and publish everywhere: YouTube, TikTok, X, LinkedIn, Threads, Instagr
 
 ## Try it in 60 seconds
 
-You need a ViewsMax account ([viewsmax.com](https://viewsmax.com), free to start, no card).
+You need a ViewsMax account ([viewsmax.com](https://viewsmax.com), free to start).
 
 1. Install (see your app below) and sign in when Claude asks.
 2. Say **"Start with ViewsMax"** (in Claude Code: `/viewsmax:start`). Claude checks your accounts and does one of two things:
