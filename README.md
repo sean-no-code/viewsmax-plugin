@@ -41,7 +41,7 @@ Nothing changes. The plugin uses the same server, so in claude.ai, Desktop and C
 | To do this | You need |
 |---|---|
 | Research outliers, get AI breakdowns, draft posts, save videos to your library | A ViewsMax account. Nothing else. |
-| Publish or schedule posts, track offers, report performance | A ViewsMax account **and** the social accounts you post to, connected under **Dashboard, Connections**. X, LinkedIn, Threads and Bluesky post text with no media; TikTok, Instagram and YouTube need a video or image at a public URL. |
+| Publish or schedule posts | A ViewsMax account **and** the social accounts you post to, connected under **Dashboard, Connections**. X, LinkedIn, Threads and Bluesky post text with no media; TikTok, Instagram and YouTube need a video or image at a public URL. |
 
 ## What's included
 
@@ -55,8 +55,6 @@ Nothing changes. The plugin uses the same server, so in claude.ai, Desktop and C
 | `publish-post` | Writes, schedules, or publishes a post to your connected accounts and reports whether it published. |
 | `plan-content-calendar` | Shows what's scheduled for a period, builds a week of posts from one idea, and moves or cancels scheduled posts. |
 | `research-outliers` | Finds videos that far outperformed their channel's average, explains why, drafts your version, and saves them to your library. |
-| `track-offer` | Creates an offer with its conversion goals and a tracked link for each place it's promoted. |
-| `report-offer-performance` | Summarizes views, clicks, calls booked, email sign-ups, and sales for your offers. |
 
 Outlier research covers YouTube by topic search; TikTok and Instagram videos are added individually by URL or creator handle. A topic that has never been searched takes 1 to 2 minutes the first time.
 
@@ -65,11 +63,12 @@ Outlier research covers YouTube by topic search; TikTok and Instagram videos are
 The ViewsMax server's tools act on your ViewsMax account and on the social accounts you connected to it. In plain words, they can send, publish, delete and change access:
 
 - **Publish and send:** `create_post` and `update_post` can publish a post immediately, or schedule it to publish later, on your connected YouTube, TikTok, X, LinkedIn, Threads, Instagram, Facebook, Bluesky, Pinterest and Telegram accounts. They can also send follow-up comments and replies under a published post. Published posts are public and can't be edited afterwards.
-- **Delete:** `delete_post` deletes a post from ViewsMax, whether draft, scheduled or published; it does not remove content already live on a platform. `delete_offer` deletes an offer and stops its links being tracked. `remove_saved_outlier` deletes a saved video from your library.
+- **Delete:** `delete_post` deletes a post from ViewsMax, whether draft, scheduled or published; it does not remove content already live on a platform. `remove_saved_outlier` deletes a saved video from your library.
 - **Change access:** `disconnect_account` disconnects a social account from ViewsMax, and scheduled posts to that account then fail. Connecting an account is never done by a tool: `get_connect_url` only returns a link, and you approve access yourself in the browser.
-- **Create and change your data:** `create_offer`, `update_offer` and `create_tracking_link` create and edit offers and tracked links. `create_pinterest_board` creates a public board on your Pinterest account. `upload_media` copies an image or video from a public URL to ViewsMax storage. `save_outlier` saves a video to your library. `search_outliers`, `fetch_outlier` and `generate_outlier_breakdown` start background research jobs, and pulling in a creator's videos adds that creator to your competitor list.
+- **Create and change your data:** `create_pinterest_board` creates a public board on your Pinterest account. `upload_media` copies an image or video from a public URL to ViewsMax storage. `save_outlier` saves a video to your library. `search_outliers`, `fetch_outlier` and `generate_outlier_breakdown` start background research jobs, and pulling in a creator's videos adds that creator to your competitor list.
+- **Only on a plan with Monetization:** accounts on such a plan are also given `create_offer`, `update_offer` and `create_tracking_link`, which create and edit offers and tracked links, and `delete_offer`, which deletes an offer and stops its links being tracked. Other accounts are not given these tools.
 - **Pay:** nothing. No tool makes a payment, charges a card, or changes your plan or billing.
-- **Read only:** every other tool only reads your accounts, posts, offers, statistics and outlier research.
+- **Read only:** every other tool only reads your accounts, posts, statistics and outlier research.
 
 The skills tell Claude to show you the post and wait for a yes before publishing or scheduling, and to confirm before deleting anything. Your Claude permission settings decide whether each tool call also needs your approval.
 
@@ -80,8 +79,6 @@ The skills tell Claude to show you the post and wait for a yes before publishing
 - "Find outlier videos about <your niche> and draft my version for X and LinkedIn."
 - "Plan and schedule this week's posts across my accounts."
 - "Why did this video blow up? Break down the hook and structure: <link>"
-- "Create an offer called Spring Sale for https://example.com/sale and give me a tracked link for my YouTube description."
-- "How are my offers doing this month?"
 
 ## Troubleshooting
 
