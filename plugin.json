@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "viewsmax",
-  "version": "0.2.1",
-  "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, plan the week, and track offer clicks and revenue through the ViewsMax MCP server.",
+  "version": "0.2.2",
+  "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, and plan the week through the ViewsMax MCP server.",
   "author": {
     "name": "ViewsMax",
     "email": "admin@iclicksee.com",
@@ -21,8 +21,7 @@
     "viral videos",
     "youtube",
     "tiktok",
-    "instagram",
-    "link tracking"
+    "instagram"
   ],
   "extensions": {
     "com.openai": {
@@ -36,8 +35,7 @@
           "Publish one post to several platforms at once",
           "Schedule social posts for a set date and time",
           "Plan and manage a content calendar",
-          "Find outlier videos for any topic or creator and remake them for your niche",
-          "Track offer links, clicks and revenue"
+          "Find outlier videos for any topic or creator and remake them for your niche"
         ],
         "websiteURL": "https://viewsmax.com",
         "supportURL": "https://viewsmax.com/ai",

@@ -6,14 +6,14 @@
     "email": "admin@iclicksee.com",
     "url": "https://viewsmax.com"
   },
-  "description": "ViewsMax for Claude: post once and publish to every connected account, find outlier videos worth remaking, plan the week, and track offer revenue.",
+  "description": "ViewsMax for Claude: post once and publish to every connected account, find outlier videos worth remaking, and plan the week.",
   "plugins": [
     {
       "name": "viewsmax",
       "source": "./",
       "category": "productivity",
-      "description": "Post once and publish to every connected account, find outlier videos worth remaking, plan the week, and track offer revenue.",
-      "version": "0.2.1",
+      "description": "Post once and publish to every connected account, find outlier videos worth remaking, and plan the week.",
+      "version": "0.2.2",
       "tags": [
         "cross-posting",
         "scheduling",
