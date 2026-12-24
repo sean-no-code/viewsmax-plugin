@@ -121,18 +121,18 @@ seconds until `done` (10 to 60 seconds); on `failed`, report `error`. Then call
 
 ## If ViewsMax tools are missing or a call fails with "not authorized"
 
-ViewsMax signs in with OAuth the first time it is used. Don't retry blindly and never
-ask for tokens, codes or callback URLs. Tell the user how to sign in where they are,
-then retry once when they say so:
+ViewsMax asks the user to sign in the first time it is used. Don't retry blindly and
+never ask the user to paste anything from the sign-in page. Tell the user how to sign in
+where they are, then retry once when they say so:
 
 - Claude Code: run `/mcp`, choose viewsmax, select Authenticate, and sign in in the
-  browser that opens. Then say *try again*. Non-interactive runs (`claude -p`, cloud
-  sessions) can't complete sign-in; do it once in an interactive session.
+  browser that opens. Then say *try again*. Sign-in needs the user present, so a
+  scheduled or unattended run can't complete it; do it once in an interactive session.
 - claude.ai, Claude Desktop, Cowork: open Settings, then Connectors (or the plugin's
   Connectors tab), choose ViewsMax, select Connect and approve access. Then say *try
   again*.
-- No ViewsMax account yet: viewsmax.com. Free to start, and no social accounts
-  are needed for research.
+- No ViewsMax account yet: create one on the ViewsMax website. Free to start, and no
+  social accounts are needed for research.
 
 If two ViewsMax servers are present (the plugin's and a claude.ai connector) and one
 already works, use it and don't ask the user to sign in twice.

@@ -13,7 +13,7 @@
       "source": "./",
       "category": "productivity",
       "description": "Post once and publish to every connected account, find outlier videos worth remaking, and plan the week.",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "tags": [
         "cross-posting",
         "scheduling",
