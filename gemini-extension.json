@@ -1,0 +1,10 @@
+{
+  "name": "viewsmax",
+  "version": "0.2.8",
+  "description": "Post once and publish everywhere: draft, schedule and publish social posts, and research outlier videos, through the ViewsMax MCP server.",
+  "mcpServers": {
+    "viewsmax": {
+      "httpUrl": "https://api.viewsmax.com/api/mcp"
+    }
+  }
+}

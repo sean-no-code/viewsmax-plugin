@@ -4,9 +4,9 @@ Post once and publish everywhere: YouTube, TikTok, X, LinkedIn, Threads, Instagr
 
 ## Try it in 60 seconds
 
-You need a ViewsMax account (free to start; create one on the ViewsMax website).
+You need a ViewsMax account ([viewsmax.com](https://viewsmax.com), free to start).
 
-1. Add the plugin (see your app below) and sign in when Claude asks.
+1. Install (see your app below) and sign in when Claude asks.
 2. Say **"Start with ViewsMax"** (in Claude Code: `/viewsmax:start`). Claude checks your accounts and does one of two things:
    - **Accounts connected:** give it one idea. It writes the post for X, LinkedIn, Threads and Bluesky, shows you each version, and publishes to all of them after you say yes.
    - **Nothing connected yet:** pick one. Tell it what you make content about and it shows the videos that beat their channel's average in your niche. Or give it one idea and it drafts your first post for X, LinkedIn, Threads and Bluesky, which you can review in the ViewsMax app under Posts before it goes live. Either way it gives you the link to connect your accounts (about a minute each). Say *connected* and it publishes your first post everywhere.
@@ -18,15 +18,23 @@ Posting is public, so Claude always shows you the post and waits for a yes. Draf
 
 Ask Claude once a week: "Draft this week's ViewsMax posts from my best-performing post and my saved outliers, spread them across my accounts, and show me what to approve." To automate the reminder, Claude Code Desktop and Cowork can run that as a local scheduled task ("every Monday at 9am, ..."), and claude.ai Pro and Max can run it as a cloud routine with `/schedule`. Keep it on drafts; approve before anything publishes.
 
-## Add it to Claude
+## Install
 
-**claude.ai, Claude Desktop and Cowork:** add ViewsMax from the Claude plugin directory (Customize, then Plugins). Open the plugin's Connectors tab and select Connect. Plugins sync with your claude.ai account, so it also appears in Claude Code.
+**claude.ai, Claude Desktop and Cowork:** add ViewsMax from the Claude plugin directory (Customize, then Plugins), or add the marketplace `sean-no-code/viewsmax-plugin` and install the ViewsMax plugin. Open the plugin's Connectors tab and select Connect. Plugins sync with your claude.ai account, so it also appears in Claude Code.
 
-**Claude Code:** once the plugin has synced, run `/mcp`, select viewsmax, and sign in. Skills appear as `/viewsmax:start`, `/viewsmax:publish-post`, and so on.
+**Claude Code** (v2.1.275 or later), inside a session:
+
+```
+/plugin install viewsmax --marketplace sean-no-code/viewsmax-plugin
+```
+
+Older versions: `/plugin marketplace add sean-no-code/viewsmax-plugin` then `/plugin install viewsmax@viewsmax`. Then run `/mcp`, select viewsmax, and sign in. Skills appear as `/viewsmax:start`, `/viewsmax:publish-post`, and so on.
+
+**Connector only (no skills):** in claude.ai, Customize, Connectors, Add custom connector, paste `https://api.viewsmax.com/api/mcp`, Connect.
 
 ### Already using the ViewsMax connector?
 
-Nothing changes. The plugin uses the same server, so in claude.ai, Desktop and Cowork its Connectors tab already shows Connected and the skills work right away. In Claude Code you may see the plugin's own ViewsMax server listed as needing authentication in `/mcp`; the skills still work through your connector, and signing in to it once removes the notice. Don't also add the server by hand; that creates a duplicate that needs its own sign-in.
+Nothing changes. The plugin uses the same server, so in claude.ai, Desktop and Cowork its Connectors tab already shows Connected and the skills work right away. In Claude Code you may see the plugin's own ViewsMax server listed as needing authentication in `/mcp`; the skills still work through your connector, and signing in to it once removes the notice. Don't also add the server with `claude mcp add`; that creates a duplicate that needs its own sign-in.
 
 ## What you need
 
@@ -37,7 +45,7 @@ Nothing changes. The plugin uses the same server, so in claude.ai, Desktop and C
 
 ## What's included
 
-**Connection:** one remote MCP server, run by ViewsMax, which asks you to sign in the first time it is used.
+**Connection:** one remote MCP server, `https://api.viewsmax.com/api/mcp`, which signs in with OAuth.
 
 **Skills:**
 
@@ -75,23 +83,41 @@ The skills tell Claude to show you the post and wait for a yes before publishing
 ## Troubleshooting
 
 - **Claude says ViewsMax needs to sign in, or the tools aren't available:** in Claude Code run `/mcp`, select viewsmax, Authenticate; in claude.ai open Customize, Connectors, ViewsMax, Connect. Sign-in can't be completed in a non-interactive session.
-- **Claude says an account isn't connected:** open the Connections page in your ViewsMax dashboard, click Connect next to the platform, then tell Claude *connected*.
+- **Claude says an account isn't connected:** open [viewsmax.com/dashboard/connections](https://viewsmax.com/dashboard/connections), click Connect next to the platform, then tell Claude *connected*.
 - **A platform isn't listed or a post can't go to it:** connect that account in ViewsMax under **Dashboard, Connections**, then ask again.
 - **A post failed:** ask Claude "Did that post publish?" It shows the reason for each platform, such as an account that needs reconnecting.
 - **Claude can't reach ViewsMax:** reconnect ViewsMax from Claude's connector settings and sign in again.
-- **Plans and billing:** these are managed on the ViewsMax website, not through Claude.
+- **Plans and billing:** these are managed on [viewsmax.com](https://viewsmax.com), not through Claude.
 
 ## What it sends and where
 
-- The plugin is four skills and one connection to the ViewsMax server, over HTTPS. Nothing in it runs on your computer.
+- The plugin talks only to the ViewsMax server above, over HTTPS. It runs no local scripts, hooks, or commands.
+- `plugin.json` and `mcp.json` at the repo root are the agent-plugins.org manifests read by ChatGPT and other AI agents; Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. The plugin declares no hooks, agents or local MCP commands, so Claude runs nothing on your computer. The repository contains no scripts or executables.
 - Each tool call acts on your own ViewsMax account. Claude asks before publishing, and asks you to choose privacy settings where a platform needs them. See **What the server's tools can do** above for the tools that publish, delete or change access.
 - Posts you publish go from ViewsMax to the social accounts you connected.
 - Every tool call is recorded in your ViewsMax activity log (**Settings, AI Assistant Access**).
 
+## Development
+
+Two checks run in GitHub Actions (`.github/workflows/check.yml`) on every push and pull request:
+
+- **Structure:** validates the manifests and that their versions agree, checks the icon path and skill frontmatter against the claude.ai allow-list and description limits, and runs `claude plugin validate .`. It also enforces the Claude plugin directory policy for unverified organizations: skill `allowed-tools` may list only Read, Grep, Glob and LS, and the repository may contain only Markdown, text, JSON, YAML and image files. No model calls.
+- **Evals (push only):** `claude plugin eval . --tag smoke` runs the cases under `evals/` against a mocked ViewsMax server in `evals/mocks/viewsmax/`, so nothing is posted and no sign-in is needed. The `create_post` mock rejects any call without `platforms`, and graders check which tools each skill called and what it said. The job needs an `ANTHROPIC_API_KEY` repository secret.
+
+The checks live inline in the workflow because the directory refuses `.sh` and extensionless files from unverified organizations. Locally, run `claude plugin validate .` before committing, and the smoke evals with:
+
+```
+claude plugin eval . --tag smoke --ablation none --runs 1 --trust-plugin --no-publish
+```
+
+Before a release, run the full comparison with `claude plugin eval .` (three runs per case, with and without the plugin) and open the HTML report under `evals/results/`.
+
 ## Privacy and support
 
-The privacy policy, the setup guide and the support contact are on the ViewsMax website, linked from this plugin's listing.
+- Privacy policy: [viewsmax.com/privacy](https://viewsmax.com/privacy)
+- Setup guide: [viewsmax.com/ai](https://viewsmax.com/ai)
+- Support: [admin@iclicksee.com](mailto:admin@iclicksee.com)
 
 ## License
 
-MIT. See the LICENSE file.
+MIT. See [LICENSE](LICENSE).
