@@ -45,25 +45,18 @@ jobs:
           if len(set(versions.values())) == 1: ok("versions agree: " + versions["plugin.json"])
           else: fail.append(f"versions differ: {versions}")
 
-          # Images: the Claude plugin directory accepts an update only when every
-          # image and font is byte-for-byte what the live version has (0.2.0,
-          # commit c9d70e1), or all are removed. A new logo needs an appeal first;
-          # until one is accepted these two files stay as they are and nothing is added.
-          import hashlib, subprocess
-          live = {
-              "assets/icon.png": "f646780a4777d6b76940c3108b2b86541c7f8fbb",
-              "assets/logo.png": "57b5e9a5d7bc0698dad86b0bc9d0245a7fe01a88",
-          }
+          # Images and fonts: none. The Claude plugin directory's automated review
+          # refuses an update that changes text while the plugin holds any image or
+          # font (2026-12-24), and one that changes an image (2026-12-10). A logo
+          # goes back in only with an accepted appeal.
           media = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".otf")
           tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.split("\n")
           found = sorted(f for f in tracked if f.lower().endswith(media))
-          if found != sorted(live): fail.append(f"images and fonts must be exactly {sorted(live)} (got {found})")
-          for name, blob in live.items():
-              body = pathlib.Path(name).read_bytes() if pathlib.Path(name).is_file() else b""
-              if hashlib.sha1(b"blob %d\0" % len(body) + body).hexdigest() != blob:
-                  fail.append(f"{name} differs from the live version's file")
-          if "icon" in data[".claude-plugin/plugin.json"]: fail.append("no icon field until the logo appeal is accepted")
-          if not fail: ok("images match the live version")
+          if found: fail.append(f"the plugin must ship no images or fonts (got {found})")
+          for f, key in {".claude-plugin/plugin.json": "icon", ".cursor-plugin/plugin.json": "logo"}.items():
+              if key in data[f]: fail.append(f"{f}: remove {key!r}, there is no image for it to point to")
+          if "assets/" in pathlib.Path("plugin.json").read_text(): fail.append("plugin.json points at a file in assets/")
+          if not found: ok("no images or fonts")
 
           # skill frontmatter: claude.ai allow-list, name matches folder, limits,
           # and allowed-tools limited to Read/Grep/Glob/LS (directory policy)

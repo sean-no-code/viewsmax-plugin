@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "viewsmax",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, and plan the week through the ViewsMax MCP server.",
   "author": {
     "name": "ViewsMax",
@@ -46,9 +46,7 @@
           "Post this to all my accounts: <your caption>",
           "Find outlier videos about <your niche> and draft my version for X and LinkedIn",
           "Plan and schedule this week's posts across my accounts"
-        ],
-        "logo": "./assets/logo.png",
-        "composerIcon": "./assets/icon.png"
+        ]
       }
     }
   }

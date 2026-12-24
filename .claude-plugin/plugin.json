@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "viewsmax",
   "displayName": "ViewsMax",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, and plan the week, through the ViewsMax MCP server. The server's tools can publish and schedule posts to your connected accounts, send follow-up comments, edit and delete posts, upload media, create Pinterest boards, and disconnect a connected account; none can make payments.",
   "author": {
     "name": "ViewsMax",

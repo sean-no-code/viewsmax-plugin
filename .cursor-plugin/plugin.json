@@ -1,6 +1,6 @@
 {
   "name": "viewsmax",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Post once, publish everywhere: draft, schedule and publish to YouTube, TikTok, X, LinkedIn, Threads, Instagram and Bluesky from a conversation. Find outlier videos that massively beat their channel's average and remake them for your niche, and plan the week, through the ViewsMax MCP server.",
   "author": {
     "name": "ViewsMax",
@@ -23,6 +23,5 @@
     "linkedin",
     "threads",
     "bluesky"
-  ],
-  "logo": "assets/logo.png"
+  ]
 }
