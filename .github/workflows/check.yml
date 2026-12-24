@@ -45,10 +45,25 @@ jobs:
           if len(set(versions.values())) == 1: ok("versions agree: " + versions["plugin.json"])
           else: fail.append(f"versions differ: {versions}")
 
-          # icon where the Claude plugin directory expects it
-          icon = data[".claude-plugin/plugin.json"].get("icon")
-          if icon == "./.claude-plugin/icon.png" and pathlib.Path(".claude-plugin/icon.png").is_file(): ok("icon")
-          else: fail.append(f"icon should be ./.claude-plugin/icon.png and exist (got {icon!r})")
+          # Images: the Claude plugin directory accepts an update only when every
+          # image and font is byte-for-byte what the live version has (0.2.0,
+          # commit c9d70e1), or all are removed. A new logo needs an appeal first;
+          # until one is accepted these two files stay as they are and nothing is added.
+          import hashlib, subprocess
+          live = {
+              "assets/icon.png": "f646780a4777d6b76940c3108b2b86541c7f8fbb",
+              "assets/logo.png": "57b5e9a5d7bc0698dad86b0bc9d0245a7fe01a88",
+          }
+          media = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".otf")
+          tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.split("\n")
+          found = sorted(f for f in tracked if f.lower().endswith(media))
+          if found != sorted(live): fail.append(f"images and fonts must be exactly {sorted(live)} (got {found})")
+          for name, blob in live.items():
+              body = pathlib.Path(name).read_bytes() if pathlib.Path(name).is_file() else b""
+              if hashlib.sha1(b"blob %d\0" % len(body) + body).hexdigest() != blob:
+                  fail.append(f"{name} differs from the live version's file")
+          if "icon" in data[".claude-plugin/plugin.json"]: fail.append("no icon field until the logo appeal is accepted")
+          if not fail: ok("images match the live version")
 
           # skill frontmatter: claude.ai allow-list, name matches folder, limits,
           # and allowed-tools limited to Read/Grep/Glob/LS (directory policy)

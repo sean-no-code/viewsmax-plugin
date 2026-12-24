@@ -101,7 +101,7 @@ The skills tell Claude to show you the post and wait for a yes before publishing
 
 Two checks run in GitHub Actions (`.github/workflows/check.yml`) on every push and pull request:
 
-- **Structure:** validates the manifests and that their versions agree, checks the icon path and skill frontmatter against the claude.ai allow-list and description limits, and runs `claude plugin validate .`. It also enforces the Claude plugin directory policy for unverified organizations: skill `allowed-tools` may list only Read, Grep, Glob and LS, and the repository may contain only Markdown, text, JSON, YAML and image files. No model calls.
+- **Structure:** validates the manifests and that their versions agree, checks that the images are the live version's and skill frontmatter against the claude.ai allow-list and description limits, and runs `claude plugin validate .`. It also enforces the Claude plugin directory policy for unverified organizations: skill `allowed-tools` may list only Read, Grep, Glob and LS, and the repository may contain only Markdown, text, JSON, YAML and image files. No model calls.
 - **Evals (push only):** `claude plugin eval . --tag smoke` runs the cases under `evals/` against a mocked ViewsMax server in `evals/mocks/viewsmax/`, so nothing is posted and no sign-in is needed. The `create_post` mock rejects any call without `platforms`, and graders check which tools each skill called and what it said. The job needs an `ANTHROPIC_API_KEY` repository secret.
 
 The checks live inline in the workflow because the directory refuses `.sh` and extensionless files from unverified organizations. Locally, run `claude plugin validate .` before committing, and the smoke evals with:
